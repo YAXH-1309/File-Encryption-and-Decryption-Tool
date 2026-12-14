@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2d">
+  <title>{% block title %}CipherSafe{% endblock %} · CipherSafe</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script defer src="{{ url_for('static', filename='js/script.js') }}"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">C</span><span>CipherSafe<small>FILE SECURITY</small></span></a>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="{{ url_for('index') }}" class="{% if request.endpoint == 'index' %}active{% endif %}"><span>⌂</span> Overview</a>
+        <a href="{{ url_for('encrypt_file') }}" class="{% if request.endpoint == 'encrypt_file' %}active{% endif %}"><span>↗</span> Encrypt file</a>
+        <a href="{{ url_for('decrypt_file') }}" class="{% if request.endpoint == 'decrypt_file' %}active{% endif %}"><span>↙</span> Decrypt file</a>
+        <a href="{{ url_for('history') }}" class="{% if request.endpoint == 'history' %}active{% endif %}"><span>◷</span> Activity history</a>
+      </nav>
+      <div class="sidebar-foot"><span class="status-dot"></span> AES-256-GCM enabled</div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar"><span class="eyebrow">LOCAL FILE ENCRYPTION</span><span class="topbar-badge"><span class="status-dot"></span> Protected workspace</span></header>
+      <section class="page-content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}<div class="flash-stack">{% for category, message in messages %}<div class="flash {{ category }}" role="status">{{ message }}</div>{% endfor %}</div>{% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+      </section>
+      <footer class="footer">Files are processed on this server. Keep passwords private and save a separate backup of important originals.</footer>
+    </main>
+  </div>
+</body>
+</html>
